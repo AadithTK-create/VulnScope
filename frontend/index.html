@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="description" content="VulnScope authorized network vulnerability assessment dashboard." />
+    <title>VulnScope | Security dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="VulnScope dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 34 9v9.8c0 8.7-5.8 14.9-14 18.1C11.8 33.7 6 27.5 6 18.8V9l14-5.5Z" stroke="currentColor" stroke-width="2.4"/><path d="m13.2 20.3 4.5 4.4 9.6-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-copy"><strong>VulnScope</strong><small>SECURITY WORKSPACE</small></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <button class="nav-link is-active" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span><span class="nav-indicator"></span>
+          </button>
+          <button class="nav-link" type="button" data-view="history">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2.5"/></svg>
+            <span>Scan history</span>
+          </button>
+          <a class="nav-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h8l4 4v11H8a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/><path d="M15.5 4.8v4h4M10 13h6M10 16.5h6"/></svg>
+            <span>API reference</span><span class="external-mark" aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="scope-card">
+          <div class="scope-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v5.5c0 4.5-3.3 7.4-8 8.5-4.7-1.1-8-4-8-8.5V7l8-4Z"/><path d="M9 12h6M12 9v6"/></svg></div>
+          <strong>Authorized scope</strong>
+          <p>Only scan systems you own or have permission to assess.</p>
+          <span class="scope-range"><span class="pulse-dot"></span> LAB · 192.168.56.0/24</span>
+        </div>
+        <div class="sidebar-footer">
+          <span class="status-dot" id="api-dot"></span>
+          <span id="api-status-text">Connecting to API</span>
+          <span class="footer-version">v1.0</span>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>VulnScope</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="live-status"><i class="status-dot" id="db-dot"></i><span id="db-status-text">Checking database</span></span>
+            <span class="topbar-divider"></span>
+            <span class="date-label" id="today-label"></span>
+            <span class="avatar" aria-label="Local workspace">VS</span>
+          </div>
+        </header>
+
+        <section class="page active" id="view-dashboard" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> SECURITY OVERVIEW</div><h1 id="page-title">Your security, in focus.</h1><p class="page-subtitle">Assess authorized lab systems and review potential exposure in one place.</p></div>
+            <div class="heading-meta"><span class="live-refresh" id="dashboard-live-status" aria-live="polite"><i aria-hidden="true"></i><span id="dashboard-live-label">LIVE · next update in <b id="refresh-countdown">20s</b></span></span><span class="meta-label">LAST UPDATED</span><strong id="last-updated">Waiting for API</strong><button class="refresh-button" id="refresh-dashboard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg>Refresh now</button></div>
+          </div>
+
+          <section class="scan-hero panel" aria-labelledby="scan-heading">
+            <div class="scan-hero-copy">
+              <div class="hero-kicker"><span class="assessment-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 34 9v9.8c0 8.7-5.8 14.9-14 18.1C11.8 33.7 6 27.5 6 18.8V9l14-5.5Z" stroke="currentColor" stroke-width="2.2"/><path d="m13.2 20.3 4.5 4.4 9.6-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hero-spark"></span> AUTHORIZED LAB SCAN</div>
+              <h2 id="scan-heading">Start a new assessment</h2>
+              <p>Enter an IPv4 target in your approved lab network. VulnScope identifies exposed services and checks for potential CVE matches.</p>
+              <div class="scan-input-row">
+                <label class="target-input-wrap" for="target-input"><span class="input-prefix">TARGET IP</span><input id="target-input" form="scan-form" name="target" type="text" inputmode="decimal" value="192.168.56.102" placeholder="192.168.56.102" autocomplete="off" spellcheck="false" required /><span class="input-valid-icon" aria-hidden="true">⌖</span></label>
+                <button class="primary-button" id="scan-button" form="scan-form" type="submit"><span class="button-label">Start scan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+              </div>
+              <form id="scan-form" class="sr-only-form"></form>
+              <div class="scan-hint"><span class="hint-lock" aria-hidden="true">◆</span> Scanning is restricted to <code>192.168.56.0/24</code></div>
+              <div class="scan-feedback" id="scan-feedback" role="status" aria-live="polite"></div>
+            </div>
+            <div class="hero-graphic" aria-label="Live assessment activity">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+              <div class="orbit-node node-one"></div><div class="orbit-node node-two"></div><div class="orbit-node node-three"></div>
+              <div class="live-flow-window" id="live-flow-window">
+                <div class="flow-window-head"><span class="flow-window-title"><i></i> LIVE ACTIVITY</span><span class="flow-window-state" id="flow-connection">CONNECTING</span></div>
+                <div class="flow-current-row" id="flow-current-row" aria-live="polite"><span class="flow-index" id="flow-index">01</span><div class="flow-copy"><small id="flow-event-label">SECURE SCAN STREAM</small><strong id="flow-event-target">Monitoring authorized lab</strong></div><div class="flow-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="flow-recent-events" id="flow-recent-events" aria-label="Latest saved assessments"><div class="flow-feed-empty">Awaiting saved assessments</div></div>
+                <div class="flow-window-foot"><span><i id="flow-api-indicator"></i> API</span><span><i id="flow-db-indicator"></i> DATABASE</span><span id="flow-event-meta">Awaiting first scan</span></div>
+                <div class="flow-beam" aria-hidden="true"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="stat-grid" aria-label="Scan summary">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></span><span class="stat-trend neutral">ALL TIME</span></div><div class="stat-number" id="stat-total-scans">—</div><div class="stat-label">Saved assessments</div><div class="stat-foot">Stored scan records</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 16H3l9-16Z"/><path d="M12 9v4M12 16.5h.01"/></svg></span><span class="stat-trend" id="stat-severity-chip">LATEST</span></div><div class="stat-number stat-word" id="stat-latest-risk">—</div><div class="stat-label">Latest risk level</div><div class="stat-foot" id="stat-latest-target">No completed scans yet</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="stat-trend neutral">PRELIMINARY</span></div><div class="stat-number" id="stat-potential">—</div><div class="stat-label">Potential CVE matches</div><div class="stat-foot">Across the latest assessment</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.3 7.4 8 9 4.7-1.6 8-4.5 8-9V7l-8-4Z"/><path d="M12 8v4M12 15.5h.01"/></svg></span><span class="stat-trend neutral">VERIFY</span></div><div class="stat-number" id="stat-verification">—</div><div class="stat-label">Need verification</div><div class="stat-foot">Not confirmed vulnerabilities</div></article>
+          </section>
+
+          <section class="overview-grid">
+            <article class="panel recent-panel">
+              <div class="section-heading"><div><div class="section-kicker">YOUR WORKSPACE</div><h2>Recent assessments</h2></div><button class="text-button" type="button" data-view="history">View history <span aria-hidden="true">→</span></button></div>
+              <div id="recent-scans" class="recent-list"><div class="loading-row"><span class="spinner"></span>Loading scans…</div></div>
+            </article>
+            <article class="panel severity-panel">
+              <div class="section-heading"><div><div class="section-kicker">LATEST ASSESSMENT</div><h2>Severity distribution</h2></div><span class="mini-badge" id="severity-scan-label">NO DATA</span></div>
+              <div id="severity-chart" class="severity-chart"><p class="empty-note">Complete a scan to see severity details.</p></div>
+              <p class="chart-note">Severity follows CVSS base scores. Findings are preliminary until verified.</p>
+            </article>
+          </section>
+        </section>
+
+        <section class="page" id="view-history" aria-labelledby="history-title" hidden>
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> ASSESSMENT RECORDS</div><h1 id="history-title">Scan history</h1><p class="page-subtitle">Browse saved results, open an assessment, or download its report.</p></div>
+          </div>
+          <section class="panel history-panel">
+            <form class="filter-toolbar" id="history-filter-form">
+              <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="history-target-filter" type="search" placeholder="Filter by target IP" aria-label="Filter by target IP" /></label>
+              <label class="select-wrap"><span class="sr-only">Filter by scan status</span><select id="history-status-filter"><option value="">All statuses</option><option value="up">Host up</option><option value="not_detected">Not detected</option><option value="down">Host down</option></select></label>
+              <button class="secondary-button" type="submit">Apply filters</button>
+              <span class="filter-total" id="history-total">— scans</span>
+            </form>
+            <div class="table-scroll"><table class="data-table history-table"><thead><tr><th>Target</th><th>Hostname</th><th>Scanned</th><th>Services</th><th>Risk</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="history-body"><tr><td colspan="7"><div class="loading-row"><span class="spinner"></span>Loading scan history…</div></td></tr></tbody></table></div>
+            <div class="pagination"><span id="pagination-summary">—</span><div><button class="page-button" type="button" id="page-previous" aria-label="Previous page">←</button><button class="page-button" type="button" id="page-next" aria-label="Next page">→</button></div></div>
+          </section>
+        </section>
+
+        <section class="page" id="view-results" aria-labelledby="results-title" hidden>
+          <div class="page-heading results-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> ASSESSMENT DETAIL</div><h1 id="results-title">Scan results</h1><p class="page-subtitle" id="results-subtitle"></p></div>
+            <div class="result-actions"><button type="button" class="secondary-button" data-view="history">← History</button><a class="primary-button link-button" id="download-report" href="#" download>Download PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg></a></div>
+          </div>
+          <div id="result-content"></div>
+        </section>
+
+        <footer class="page-footer"><span>VulnScope <span class="footer-sep">·</span> Authorized security assessment workspace</span><span>Potential matches are not proof of exploitability.</span></footer>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </body>
+</html>
